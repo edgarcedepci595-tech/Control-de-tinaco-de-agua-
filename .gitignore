@@ -1,0 +1,9 @@
+build/
+*.exe
+*.o
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+control_agua
