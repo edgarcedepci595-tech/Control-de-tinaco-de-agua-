@@ -11,7 +11,7 @@
 
 #include <stdio.h>
 #include "control.h"
-
+#include "sensor.h"
 /*!
  * @brief Funcion principal del sistema de control.
  * @param No recibe parametros.
@@ -25,33 +25,27 @@ int main(void)
     // Inicializa el estado del sistema.
     inicializar_sistema(&sistema);
 
+    
+    printf("\n========================================\n");
+    printf(" SIMULACION DINAMICA DEL TINACO\n");
     printf("========================================\n");
-    printf(" SISTEMA DE CONTROL DE AGUA - ITLA\n");
-    printf("========================================\n");
-    printf("Estudiante: Edgar Carrero\n");
-    printf("Matricula: 2026-0267\n\n");
 
-    // Niveles utilizados para probar el controlador.
-    double niveles[] = {50, 15, 20, 45, 75, 90, 95, 50, 10};
+    inicializar_sistema(&sistema);
 
-    int cantidad = sizeof(niveles) / sizeof(niveles[0]);
-
-    // Recorre las mediciones simuladas.
-    for (int i = 0; i < cantidad; i++)
+    // Simula 35 ciclos de llenado y consumo.
+    for (int i = 1; i <= 35; i++)
     {
-        control_automatico(&sistema, niveles[i], 0);
+        double nivel = sensor_avanzar(
+            sistema.nivel, sistema.bomba);
 
-        printf("Nivel: %5.1f%% | Bomba: %s\n",
+        control_automatico(&sistema, nivel, 0);
+
+        printf("Ciclo %02d | Nivel: %5.1f%% | Bomba: %s\n",
+               i,
                sistema.nivel,
                sistema.bomba ? "ENCENDIDA" : "APAGADA");
     }
 
-    // Simula una falla del sensor.
-    control_automatico(&sistema, 10, 1);
-
-    printf("\nALERTA: Fallo del sensor\n");
-    printf("Bomba: %s\n",
-           sistema.bomba ? "ENCENDIDA" : "APAGADA");
 
     printf("\nPrueba finalizada.\n");
 
