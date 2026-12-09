@@ -1,12 +1,12 @@
 
 /********************************************************/
-/*          Programacion para Mecatronicos              */
-/* Nombre:    Edgar Carrero                             */
-/* Matricula: 2026-0267                                 */
-/* Seccion:   Miercoles C3 2026                         */
-/* Practica:  Proyecto Final                           */
-/* Fecha:     07/12/2026                                */
-/* Link Practica: Pendiente                             */
+/*          Programacion para Mecatronicos                                           */
+/* Nombre:    Edgar Carrero                                                          */
+/* Matricula: 2026-0267                                                              */
+/* Seccion:   Miercoles C3 2026                                                      */
+/* Practica:  Proyecto Final                                                         */
+/* Fecha:     07/12/2026                                                             */
+/* Link Practica: https://github.com/edgarcedepci595-tech/Control-de-tinaco-de-agua- */
 /********************************************************/
 
 #include <math.h>
