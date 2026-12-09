@@ -18,4 +18,9 @@ void control_automatico(Sistema *sistema,
                         double nivel,
                         int fallo);
 
+void control_manual(Sistema *sistema,
+                    double nivel,
+                    int fallo,
+                    int encender);
+
 #endif
