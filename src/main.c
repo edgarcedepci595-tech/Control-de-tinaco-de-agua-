@@ -4,12 +4,18 @@
 /* Matricula: 2026-0267                                  */
 /* Seccion: Miercoles C3 2026                            */
 /* Practica: Proyecto Final                             */
-/* Fecha: 09/12/2026                                    */
+/* Fecha: 10/12/2026                                    */
 /* Link Practica:                                       */
 /* https://github.com/edgarcedepci595-tech/Control-de-tinaco-de-agua- */
 /********************************************************/
+/* Ampliacion propuesta con asistencia de IA, pendiente de revision. */
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
+#include <ctype.h>
+#include <errno.h>
+#include <limits.h>
+#include "analisis.h"
 #include "control.h"
 #include "sensor.h"
 #include "datos.h"
@@ -63,16 +69,34 @@ static int simular_ciclos(sqlite3 *db, Sistema *sistema,
 }
 
 /*!
- * @brief Ejecuta el menu, el control y el almacenamiento del sistema.
- * @return 0 al terminar normalmente, 1 ante error de almacenamiento.
- * Pass/Fail criteria: Control seguro y registros persistentes.
+ * @brief Convierte una entrada a entero con validacion de rango.
+ * @param entrada Cadena ingresada.
+ * @param valor Puntero al resultado.
+ * @return 1 si es valida, 0 si falla.
+ */
+static int leer_entero(const char *entrada, long long *valor)
+{
+    char *fin;
+    errno = 0;
+    long long n = strtoll(entrada, &fin, 10);
+    if (fin == entrada || errno == ERANGE) return 0;
+    while (isspace((unsigned char)*fin)) ++fin;
+    if (*fin) return 0;
+    *valor = n;
+    return 1;
+}
+
+/*!
+ * @brief Ejecuta el menu y almacenamiento.
+ * @return 0 exito, 1 error.
  */
 int main(void)
 {
     Sistema sistema;
     sqlite3 *db = NULL;
     int automatico = 1, opcion = -1, error = 0;
-    char entrada[80], extra;
+    char entrada[80];
+    long long numero;
     inicializar_sistema(&sistema);
     if (datos_abrir(&db) != 0) return 1;
     puts("Base de datos tinaco.db conectada.");
@@ -88,7 +112,7 @@ int main(void)
         puts("\n1. Consultar estado\n2. Activar modo automatico\n3. Activar modo manual");
         puts("4. Encender bomba\n5. Apagar bomba\n6. Avanzar un ciclo\n7. Simular 35 ciclos");
         puts("8. Simular fallo del sensor\n9. Restablecer sensor\n10. Consultar historial");
-        puts("11. Consultar estadisticas\n0. Salir");
+        puts("11. Consultar estadisticas\n12. Analisis de mediciones en C\n13. Buscar medicion por ID\n0. Salir");
         printf("\nSeleccione una opcion: ");
         fflush(stdout);
         if (!fgets(entrada, sizeof entrada, stdin)) break;
@@ -100,7 +124,8 @@ int main(void)
             puts("Entrada demasiado larga.");
             continue;
         }
-        if (sscanf(entrada, "%d %c", &opcion, &extra) != 1) opcion = -1;
+        if (!leer_entero(entrada, &numero) || numero < 0 || numero > INT_MAX) opcion = -1;
+        else opcion = (int)numero;
         switch (opcion)
         {
             case 1: mostrar_estado(&sistema, automatico); break;
@@ -140,6 +165,20 @@ int main(void)
                 puts("Sensor restablecido."); evento = "SENSOR RESTABLECIDO"; break;
             case 10: error = datos_historial(db); break;
             case 11: error = datos_estadisticas(db); break;
+            case 12: error = informe_mediciones(db); break;
+            case 13:
+                printf("ID positivo de medicion: ");
+                fflush(stdout);
+                if (!fgets(entrada, sizeof entrada, stdin)) { opcion = 0; break; }
+                if (!strchr(entrada, '\n') && !feof(stdin)) {
+                    int c;
+                    while ((c = getchar()) != '\n' && c != EOF) {}
+                    puts("Entrada demasiado larga."); break;
+                }
+                if (!leer_entero(entrada, &numero) || numero <= 0)
+                    puts("ID invalido.");
+                else error = consultar_medicion(db, (sqlite3_int64)numero);
+                break;
             case 0: break;
             default: puts("Opcion no valida."); break;
         }
