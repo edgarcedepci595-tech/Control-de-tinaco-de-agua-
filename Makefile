@@ -14,7 +14,7 @@ else
     REMOVE = rm -f $(TARGET)
 endif
 
-SRC = src/main.c src/control.c src/sensor.c src/datos.c src/analisis.c
+SRC = src/main.c src/control.c src/sensor.c src/datos.c src/analisis.c src/notas.c
 
 .PHONY: all run clean
 
@@ -24,7 +24,7 @@ build/sqlite3.o: lib/sqlite/sqlite3.c lib/sqlite/sqlite3.h
 	$(MKDIR)
 	$(CC) -std=c11 -O0 -c lib/sqlite/sqlite3.c -o build/sqlite3.o
 
-$(TARGET): $(SRC) src/control.h src/sensor.h src/datos.h src/analisis.h build/sqlite3.o
+$(TARGET): $(SRC) src/control.h src/sensor.h src/datos.h src/analisis.h src/notas.h build/sqlite3.o
 	$(CC) $(CFLAGS) $(SRC) build/sqlite3.o -o $(TARGET)
 
 run: all
