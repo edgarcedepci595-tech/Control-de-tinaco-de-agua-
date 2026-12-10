@@ -1,6 +1,7 @@
 
 CC = gcc
-CFLAGS = -std=c11 -Wall -Wextra -Ilib/sqlite
+CFLAGS = -std=c11 -Wall -Wextra -Ilib/sqlite $(shell pkg-config --cflags libcurl)
+LDLIBS = $(shell pkg-config --libs libcurl)
 
 ifeq ($(OS),Windows_NT)
     TARGET = control_agua.exe
@@ -14,7 +15,7 @@ else
     REMOVE = rm -f $(TARGET)
 endif
 
-SRC = src/main.c src/control.c src/sensor.c src/datos.c src/analisis.c src/notas.c
+SRC = src/main.c src/control.c src/sensor.c src/datos.c src/analisis.c src/notas.c src/red.c
 
 .PHONY: all run clean
 
@@ -24,8 +25,8 @@ build/sqlite3.o: lib/sqlite/sqlite3.c lib/sqlite/sqlite3.h
 	$(MKDIR)
 	$(CC) -std=c11 -O0 -c lib/sqlite/sqlite3.c -o build/sqlite3.o
 
-$(TARGET): $(SRC) src/control.h src/sensor.h src/datos.h src/analisis.h src/notas.h build/sqlite3.o
-	$(CC) $(CFLAGS) $(SRC) build/sqlite3.o -o $(TARGET)
+$(TARGET): $(SRC) src/control.h src/sensor.h src/datos.h src/analisis.h src/notas.h src/red.h build/sqlite3.o
+	$(CC) $(CFLAGS) $(SRC) build/sqlite3.o -o $(TARGET) $(LDLIBS)
 
 run: all
 	./$(TARGET)
