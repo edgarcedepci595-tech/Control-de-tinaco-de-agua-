@@ -18,6 +18,7 @@
 #include "analisis.h"
 #include "notas.h"
 #include "red.h"
+#include "mqtt.h"
 #include "control.h"
 #include "sensor.h"
 #include "datos.h"
@@ -114,7 +115,7 @@ int main(void)
         puts("\n1. Consultar estado\n2. Activar modo automatico\n3. Activar modo manual");
         puts("4. Encender bomba\n5. Apagar bomba\n6. Avanzar un ciclo\n7. Simular 35 ciclos");
         puts("8. Simular fallo del sensor\n9. Restablecer sensor\n10. Consultar historial");
-        puts("11. Consultar estadisticas\n12. Analisis de mediciones en C\n13. Buscar medicion por ID\n14. Observaciones de mediciones (CRUD)\n15. Consultar configuracion HTTP\n16. Enviar estado HTTP\n0. Salir");
+        puts("11. Consultar estadisticas\n12. Analisis de mediciones en C\n13. Buscar medicion por ID\n14. Observaciones de mediciones (CRUD)\n15. Consultar configuracion HTTP\n16. Enviar estado HTTP\n17. Publicar estado MQTT\n18. Escuchar mensajes MQTT\n0. Salir");
         printf("\nSeleccione una opcion: ");
         fflush(stdout);
         if (!fgets(entrada, sizeof entrada, stdin)) break;
@@ -188,6 +189,12 @@ int main(void)
             case 16:
                 if (red_enviar(&sistema, automatico)) puts("Envio fallido; control local disponible.");
                 else puts("Estado enviado al servidor local.");
+                break;
+            case 17:
+                if (mqtt_publicar(&sistema, automatico)) puts("Publicacion fallida; control local disponible.");
+                break;
+            case 18:
+                if (mqtt_suscribir()) puts("Control local disponible.");
                 break;
             case 0: break;
             default: puts("Opcion no valida."); break;
