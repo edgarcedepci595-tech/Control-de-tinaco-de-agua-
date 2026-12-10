@@ -10,7 +10,7 @@
 - Sección: Miércoles C3 2026
 - Actividad: Proyecto final
 - Repositorio: https://github.com/edgarcedepci595-tech/Control-de-tinaco-de-agua-
-- Rama ampliada: `ampliacion-final`; versión original conservada: `main` (`8d638b2`).
+
 
 ## Descripción y alcance
 
@@ -176,4 +176,4 @@ Simulación discreta, no control en tiempo real. No hay hardware, servidor exter
 
 Materiales del curso: syllabus de Programming for Mechatronics; El lenguaje C: elementos básicos del lenguaje; tutorial interactivo SQLite en C con VS Code (CRUD); tutorial interactivo libcurl para Mecatrónica; prácticas de algoritmos y telemetría. SQLite es una dependencia de terceros incluida en `lib/sqlite/` y no código de autoría propia.
 
-Se utilizó ChatGPT para asistencia en la generación, ampliación, revisión y documentación del código y de las pruebas. El estudiante debe comprender, verificar y explicar la implementación. El uso académico de esta versión ampliada está sujeto a las condiciones del profesor; la declaración de asistencia no sustituye su autorización.
+Se utilizó ChatGPT para asistencia en la generación, ampliación, revisión y documentación del código y de las pruebas. 
